@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Card } from "../components/layouts/Card";
 import type { Artwork } from "../types/types";
 import { searchArtworks } from "../api/artwork";
+import { getGallery, toggleFavorite } from "../helper/saveToGallery";
+import image from "../assets/pexels-riciardus-69903.jpg";
 
 export const HomePage = () => {
   const [search, setSearch] = useState("");
@@ -9,7 +11,12 @@ export const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [artWorks, setArtworks] = useState<Artwork[]>([]);
   const [hasMore, setHasMore] = useState(true);
+  const [favorites, setFavorites] = useState<Artwork[]>([]);
 
+  useEffect(() => {
+    setFavorites(getGallery());
+  }, []);
+  console.log(favorites);
   useEffect(() => {
     const delay = setTimeout(() => {
       loadArtworks(1, search, true);
@@ -33,11 +40,8 @@ export const HomePage = () => {
         setArtworks((prev) => [...prev, ...data]);
       }
 
-      // Update the current page state so "Load More" knows what's next
       setPage(pageNumber);
 
-      // The Art Institute of Chicago API returns 'data'.
-      // If it's empty or short, we've reached the end.
       if (data.length === 0) {
         setHasMore(false);
       } else {
@@ -49,8 +53,11 @@ export const HomePage = () => {
       setLoading(false);
     }
   };
+  const handleToggleFavorite = (art: Artwork) => {
+    const updated = toggleFavorite(art);
+    setFavorites(updated);
+  };
 
-  // Load More button handler
   const handleLoadMore = () => {
     loadArtworks(page + 1, search);
   };
@@ -60,7 +67,7 @@ export const HomePage = () => {
       <div className="h-96 w-full mb-12">
         <img
           className="w-full h-full object-cover object-center"
-          src="https://images.pexels.com/photos/69903/pexels-photo-69903.jpeg"
+          src={image}
         ></img>
       </div>
       <div className="px-4 md:px-8 py-4 max-w-7xl mx-auto">
@@ -72,9 +79,17 @@ export const HomePage = () => {
           placeholder="search your favourite arts"
         ></input>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-3">
-          {artWorks.map((art) => (
-            <Card key={art.id} artwork={art} />
-          ))}
+          {artWorks.map((art) => {
+            const isSaved = favorites.some((fav) => fav.id === art.id);
+
+            return (
+              <Card
+                onToggleFavorite={handleToggleFavorite}
+                key={art.id}
+                artwork={{ ...art, isFavorite: isSaved }}
+              />
+            );
+          })}
         </div>
 
         {hasMore && (
