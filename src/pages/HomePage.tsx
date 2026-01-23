@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Card } from "../components/layouts/Card";
 import type { Artwork } from "../types/types";
 import { searchArtworks } from "../api/artwork";
+import { getGallery, toggleFavorite } from "../helper/saveToGallery";
 
 export const HomePage = () => {
   const [search, setSearch] = useState("");
@@ -9,7 +10,12 @@ export const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [artWorks, setArtworks] = useState<Artwork[]>([]);
   const [hasMore, setHasMore] = useState(true);
+  const [favorites, setFavorites] = useState<Artwork[]>([]);
 
+  useEffect(() => {
+    setFavorites(getGallery());
+  }, []);
+  console.log(favorites);
   useEffect(() => {
     const delay = setTimeout(() => {
       loadArtworks(1, search, true);
@@ -49,8 +55,11 @@ export const HomePage = () => {
       setLoading(false);
     }
   };
+  const handleToggleFavorite = (art: Artwork) => {
+    const updated = toggleFavorite(art);
+    setFavorites(updated);
+  };
 
-  // Load More button handler
   const handleLoadMore = () => {
     loadArtworks(page + 1, search);
   };
@@ -72,9 +81,18 @@ export const HomePage = () => {
           placeholder="search your favourite arts"
         ></input>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-3">
-          {artWorks.map((art) => (
-            <Card key={art.id} artwork={art} />
-          ))}
+          {artWorks.map((art) => {
+            // Check if this specific artwork ID exists in our favorites state
+            const isSaved = favorites.some((fav) => fav.id === art.id);
+
+            return (
+              <Card
+                onToggleFavorite={handleToggleFavorite}
+                key={art.id}
+                artwork={{ ...art, isFavorite: isSaved }} // Pass the status here!
+              />
+            );
+          })}
         </div>
 
         {hasMore && (

@@ -18,7 +18,7 @@ export const Header = () => {
           </Link>
         </div>
         <Link to={"/gallery"}>
-          <button className="bg-purple-700 text-white px-6 py-2 rounded-lg">
+          <button className="cursor-pointer bg-purple-700 text-white px-6 py-2 rounded-lg">
             Gallery
           </button>
         </Link>
