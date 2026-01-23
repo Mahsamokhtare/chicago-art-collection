@@ -40,11 +40,8 @@ export const HomePage = () => {
         setArtworks((prev) => [...prev, ...data]);
       }
 
-      // Update the current page state so "Load More" knows what's next
       setPage(pageNumber);
 
-      // The Art Institute of Chicago API returns 'data'.
-      // If it's empty or short, we've reached the end.
       if (data.length === 0) {
         setHasMore(false);
       } else {
@@ -83,14 +80,13 @@ export const HomePage = () => {
         ></input>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-3">
           {artWorks.map((art) => {
-            // Check if this specific artwork ID exists in our favorites state
             const isSaved = favorites.some((fav) => fav.id === art.id);
 
             return (
               <Card
                 onToggleFavorite={handleToggleFavorite}
                 key={art.id}
-                artwork={{ ...art, isFavorite: isSaved }} // Pass the status here!
+                artwork={{ ...art, isFavorite: isSaved }}
               />
             );
           })}

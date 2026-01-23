@@ -1,5 +1,3 @@
-// import { Card } from "../components/layouts/Card";
-
 import { useEffect, useState } from "react";
 import { getGallery, toggleFavorite } from "../helper/saveToGallery";
 import type { GalleryItem } from "../types/types";
