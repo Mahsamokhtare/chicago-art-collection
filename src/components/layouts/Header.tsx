@@ -7,7 +7,7 @@ export const Header = () => {
         <div className="flex items-center gap-2">
           <i className="fa-solid fa-images text-purple-700 text-xl"></i>
           <Link to={"/"}>
-            <p className="font-bold cursor-pointer text-white">Chicago Arts</p>
+            <p className="font-bold cursor-pointer text-black">Chicago Arts</p>
           </Link>
         </div>
         <div className="flex items-center gap-2">
@@ -19,7 +19,7 @@ export const Header = () => {
         </div>
         <Link to={"/gallery"}>
           <button className="cursor-pointer bg-purple-700 text-white px-6 py-2 rounded-lg">
-            Gallery
+            My Gallery
           </button>
         </Link>
       </div>

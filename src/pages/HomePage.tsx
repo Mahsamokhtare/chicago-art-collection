@@ -3,6 +3,7 @@ import { Card } from "../components/layouts/Card";
 import type { Artwork } from "../types/types";
 import { searchArtworks } from "../api/artwork";
 import { getGallery, toggleFavorite } from "../helper/saveToGallery";
+import image from "../assets/pexels-riciardus-69903.jpg";
 
 export const HomePage = () => {
   const [search, setSearch] = useState("");
@@ -69,7 +70,7 @@ export const HomePage = () => {
       <div className="h-96 w-full mb-12">
         <img
           className="w-full h-full object-cover object-center"
-          src="https://images.pexels.com/photos/69903/pexels-photo-69903.jpeg"
+          src={image}
         ></img>
       </div>
       <div className="px-4 md:px-8 py-4 max-w-7xl mx-auto">
